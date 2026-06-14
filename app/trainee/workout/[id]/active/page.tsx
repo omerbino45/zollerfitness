@@ -311,8 +311,11 @@ function SetRow({ set, totalSets, onMinus, onPlus, onWeightChange, onDone }: {
 
 function Modal({ children }: { children: React.ReactNode }) {
   return (
-    <div className="fixed inset-0 bg-black/80 flex items-end z-50">
-      <div className="w-full max-w-[430px] mx-auto bg-[#1C1C1E] rounded-t-3xl p-6 pb-10">
+    <div className="fixed inset-0 bg-black/80 flex items-end z-[9999]">
+      <div
+        className="w-full max-w-[430px] mx-auto bg-[#1C1C1E] rounded-t-3xl p-6"
+        style={{ paddingBottom: 'max(40px, calc(env(safe-area-inset-bottom) + 24px))' }}
+      >
         {children}
       </div>
     </div>
