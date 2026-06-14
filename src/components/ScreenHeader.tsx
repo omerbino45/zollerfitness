@@ -1,7 +1,6 @@
+'use client';
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, spacing, typography } from '../constants/theme';
+import { useRouter } from 'next/navigation';
 
 interface Props {
   title: string;
@@ -11,76 +10,23 @@ interface Props {
 }
 
 export function ScreenHeader({ title, subtitle, onBack, right }: Props) {
-  const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const handleBack = onBack ?? (() => router.back());
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + spacing.sm }]}>
-      <View style={styles.row}>
-        {onBack ? (
-          <TouchableOpacity
-            onPress={onBack}
-            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
-            accessibilityLabel="Go back"
-            accessibilityRole="button"
-          >
-            <Text style={styles.back}>‹</Text>
-          </TouchableOpacity>
-        ) : (
-          <View style={styles.placeholder} />
-        )}
-        <View style={styles.titleBlock}>
-          <Text style={[typography.title2, styles.title]} numberOfLines={1}>
-            {title}
-          </Text>
-          {subtitle ? (
-            <Text style={[typography.footnote, styles.subtitle]} numberOfLines={1}>
-              {subtitle}
-            </Text>
-          ) : null}
-        </View>
-        <View style={styles.rightSlot}>{right ?? <View style={styles.placeholder} />}</View>
-      </View>
-    </View>
+    <div className="flex items-center gap-3 px-4 py-3 border-b border-[#3A3A3C] bg-[#0F0F0F]">
+      <button
+        onClick={handleBack}
+        className="text-[#FF5A1F] text-3xl leading-none w-9 flex items-center justify-center active:opacity-70"
+        aria-label="Go back"
+      >
+        ‹
+      </button>
+      <div className="flex-1 text-center">
+        <p className="font-semibold text-base text-white truncate">{title}</p>
+        {subtitle && <p className="text-xs text-[#8E8E93] mt-0.5">{subtitle}</p>}
+      </div>
+      <div className="w-9 flex justify-end">{right}</div>
+    </div>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: colors.background,
-    paddingBottom: spacing.md,
-    paddingHorizontal: spacing.md,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  back: {
-    fontSize: 32,
-    color: colors.primary,
-    lineHeight: 36,
-    width: 36,
-  },
-  titleBlock: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  title: {
-    color: colors.textPrimary,
-    textAlign: 'center',
-  },
-  subtitle: {
-    color: colors.textSecondary,
-    textAlign: 'center',
-    marginTop: 2,
-  },
-  rightSlot: {
-    width: 36,
-    alignItems: 'flex-end',
-  },
-  placeholder: {
-    width: 36,
-  },
-});

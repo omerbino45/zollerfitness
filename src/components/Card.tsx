@@ -1,20 +1,9 @@
 import React from 'react';
-import { View, StyleSheet, type ViewStyle } from 'react-native';
-import { colors, radius, spacing } from '../constants/theme';
 
-interface Props {
-  children: React.ReactNode;
-  style?: ViewStyle;
+export function Card({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={`bg-[#2C2C2E] rounded-2xl p-4 ${className}`}>
+      {children}
+    </div>
+  );
 }
-
-export function Card({ children, style }: Props) {
-  return <View style={[styles.card, style]}>{children}</View>;
-}
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: spacing.md,
-  },
-});

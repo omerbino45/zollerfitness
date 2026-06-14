@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import type { AppUser } from '../types';
 
 interface UserState {
@@ -6,7 +7,12 @@ interface UserState {
   setCurrentUser: (user: AppUser | null) => void;
 }
 
-export const useUserStore = create<UserState>((set) => ({
-  currentUser: null,
-  setCurrentUser: (user) => set({ currentUser: user }),
-}));
+export const useUserStore = create<UserState>()(
+  persist(
+    (set) => ({
+      currentUser: null,
+      setCurrentUser: (user) => set({ currentUser: user }),
+    }),
+    { name: 'zoller-user' }
+  )
+);

@@ -1,54 +1,28 @@
+'use client';
 import React from 'react';
-import { TouchableOpacity, Text, ActivityIndicator, StyleSheet, type ViewStyle } from 'react-native';
-import { colors, radius, typography, spacing } from '../constants/theme';
 
-interface Props {
-  label: string;
-  onPress: () => void;
+interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   loading?: boolean;
-  disabled?: boolean;
-  style?: ViewStyle;
 }
 
-export function Button({ label, onPress, variant = 'primary', loading, disabled, style }: Props) {
-  const bg = {
-    primary: colors.primary,
-    secondary: colors.card,
-    ghost: 'transparent',
-    danger: colors.error,
-  }[variant];
+const variantClass = {
+  primary: 'bg-[#FF5A1F] text-white',
+  secondary: 'bg-[#2C2C2E] text-white',
+  ghost: 'text-[#FF5A1F]',
+  danger: 'bg-[#FF453A] text-white',
+};
 
-  const textColor = variant === 'ghost' ? colors.primary : colors.white;
-  const isDisabled = disabled || loading;
-
+export function Button({ variant = 'primary', loading, disabled, children, className = '', ...rest }: Props) {
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      disabled={isDisabled}
-      activeOpacity={0.75}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      style={[styles.base, { backgroundColor: bg }, isDisabled && styles.disabled, style]}
+    <button
+      {...rest}
+      disabled={disabled || loading}
+      className={`w-full h-13 rounded-xl font-semibold text-base flex items-center justify-center transition active:opacity-75 disabled:opacity-40 cursor-pointer ${variantClass[variant]} ${className}`}
     >
       {loading ? (
-        <ActivityIndicator color={textColor} size="small" />
-      ) : (
-        <Text style={[typography.headline, { color: textColor }]}>{label}</Text>
-      )}
-    </TouchableOpacity>
+        <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+      ) : children}
+    </button>
   );
 }
-
-const styles = StyleSheet.create({
-  base: {
-    height: 52,
-    borderRadius: radius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.lg,
-  },
-  disabled: {
-    opacity: 0.4,
-  },
-});
